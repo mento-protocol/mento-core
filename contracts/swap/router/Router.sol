@@ -263,8 +263,9 @@ contract Router is IRouter, ERC2771Context {
     Zap calldata zapInPool,
     Route[] calldata routesA,
     Route[] calldata routesB,
-    address to
-  ) external payable returns (uint256 liquidity) {
+    address to,
+    uint256 deadline
+  ) external payable ensure(deadline) returns (uint256 liquidity) {
     uint256 amountIn = amountInA + amountInB;
     address _tokenIn = tokenIn;
 
@@ -375,8 +376,9 @@ contract Router is IRouter, ERC2771Context {
     uint256 liquidity,
     Zap calldata zapOutPool,
     Route[] calldata routesA,
-    Route[] calldata routesB
-  ) external {
+    Route[] calldata routesB,
+    uint256 deadline
+  ) external ensure(deadline) {
     address tokenA = zapOutPool.tokenA;
     address tokenB = zapOutPool.tokenB;
     _zapOutLiquidity(liquidity, zapOutPool);
