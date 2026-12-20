@@ -192,6 +192,7 @@ interface IRouter {
   /// @param routesA      Route used to convert input token to tokenA
   /// @param routesB      Route used to convert input token to tokenB
   /// @param to           Address you wish to mint liquidity to.
+  /// @param deadline     Deadline to zap in
   /// @return liquidity   Amount of LP tokens created from zapping in.
   function zapIn(
     address tokenIn,
@@ -200,7 +201,8 @@ interface IRouter {
     Zap calldata zapInPool,
     Route[] calldata routesA,
     Route[] calldata routesB,
-    address to
+    address to,
+    uint256 deadline
   ) external payable returns (uint256 liquidity);
 
   /// @notice Zap out a pool (B, C) into A.
@@ -213,12 +215,14 @@ interface IRouter {
   /// @param zapOutPool   Contains zap struct information. See Zap struct.
   /// @param routesA      Route used to convert tokenA into output token.
   /// @param routesB      Route used to convert tokenB into output token.
+  /// @param deadline     Deadline to zap out
   function zapOut(
     address tokenOut,
     uint256 liquidity,
     Zap calldata zapOutPool,
     Route[] calldata routesA,
-    Route[] calldata routesB
+    Route[] calldata routesB,
+    uint256 deadline
   ) external;
 
   /// @notice Used to generate params required for zapping in.

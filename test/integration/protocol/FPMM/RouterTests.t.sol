@@ -610,7 +610,7 @@ contract RouterTests is FPMMBaseIntegration {
     uint256 balanceBefore02 = IERC20(fpmm_0_2).balanceOf(alice);
 
     // Execute zap
-    router.zapIn(tokens[0], 10e18, 10e18, zapInPool, routesA, routesB, alice);
+    router.zapIn(tokens[0], 10e18, 10e18, zapInPool, routesA, routesB, alice, block.timestamp);
 
     // Verify token balances
     assertEq(IERC20(tokens[0]).balanceOf(alice), balanceBefore0 - 20e18);
@@ -660,7 +660,7 @@ contract RouterTests is FPMMBaseIntegration {
     routesB[0] = IRouter.Route({ from: tokens[0], to: tokens[2], factory: address(factory) });
 
     // First add some liquidity to get LP tokens
-    router.zapIn(tokens[0], 10e18, 10e18, zapOutPool, routesA, routesB, alice);
+    router.zapIn(tokens[0], 10e18, 10e18, zapOutPool, routesA, routesB, alice, block.timestamp);
 
     // Record balances before zap out
     uint256 balanceBefore0 = IERC20(tokens[0]).balanceOf(alice);
@@ -675,7 +675,7 @@ contract RouterTests is FPMMBaseIntegration {
     routesB[0] = IRouter.Route({ from: tokens[2], to: tokens[0], factory: address(factory) });
 
     // Zap out the LP tokens back to token0
-    router.zapOut(tokens[0], balanceBefore12, zapOutPool, routesA, routesB);
+    router.zapOut(tokens[0], balanceBefore12, zapOutPool, routesA, routesB, block.timestamp);
 
     // Verify LP tokens are burned
     assertEq(IERC20(fpmm_1_2).balanceOf(alice), 0);
